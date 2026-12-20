@@ -1,0 +1,8 @@
+{
+    "name":"gau",
+    "description":"getallurls (gau) fetches known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, Common Crawl, and URLScan for any given domain.",
+    "source":"https://github.com/lc/gau",
+    "containerfile":"Containerfile",
+    "category":"recon | urls | wayback | urlscan",
+    "image":"localhost/gau-container"
+}

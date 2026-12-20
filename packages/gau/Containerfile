@@ -1,0 +1,13 @@
+FROM alpine 
+
+RUN apk add --no-cache fish go git
+RUN /usr/bin/fish -c "set -U fish_greeting"
+WORKDIR /root
+RUN git clone https://github.com/lc/gau 
+WORKDIR /root/gau/cmd/gau
+RUN go build
+RUN apk del git go
+RUN cp gau /usr/bin/gau
+WORKDIR /root
+RUN rm -rf *
+CMD ["fish"]
