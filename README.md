@@ -80,32 +80,32 @@ python3 -m voidsec --search "scanner"
 
 ## Tools
 <details>
-    <summary> **Готовые к сборке инструменты**</summary>
+    <summary><b>Готовые к сборке инструменты</b></summary>
 
-    * amass
-    * anubis
-    * chankro
-    * cyberwarn
-    * feroxbuster
-    * ffuf
-    * finalrecon
-    * gau
-    * gobuster
-    * hashcat
-    * httpx
-    * hydra
-    * john
-    * katana
-    * masscan
-    * netdiscover
-    * nmap
-    * nuclei
-    * responder
-    * sherlock
-    * sqlmap
-    * sslscan
-    * subfinder
-    * wafw00f
-    * waybackurls
-    * whatwaf
+* amass
+* anubis
+* chankro
+* cyberwarn
+* feroxbuster
+* ffuf
+* finalrecon
+* gau
+* gobuster
+* hashcat
+* httpx
+* hydra
+* john
+* katana
+* masscan
+* netdiscover
+* nmap
+* nuclei
+* responder
+* sherlock
+* sqlmap
+* sslscan
+* subfinder
+* wafw00f
+* waybackurls
+* whatwaf
 </details>
