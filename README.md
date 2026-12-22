@@ -1,5 +1,5 @@
 # VoidSec
-[English](README.md) | [Русскией](README.ru.md)
+[English](README.md) | [Русский](README.ru.md)
 
 In the world of information security, there are many distributions for penetration testing, security analysis, and digital forensics. Such distributions typically include hundreds of pre-installed tools.  
 
