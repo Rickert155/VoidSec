@@ -77,3 +77,35 @@ python3 -m voidsec --delete cyberscan
 ```sh
 python3 -m voidsec --search "scanner"
 ```
+
+## Tools
+<details>
+    <summary> **Готовые к сборке инструменты**</summary>
+
+    * amass
+    * anubis
+    * chankro
+    * cyberwarn
+    * feroxbuster
+    * ffuf
+    * finalrecon
+    * gau
+    * gobuster
+    * hashcat
+    * httpx
+    * hydra
+    * john
+    * katana
+    * masscan
+    * netdiscover
+    * nmap
+    * nuclei
+    * responder
+    * sherlock
+    * sqlmap
+    * sslscan
+    * subfinder
+    * wafw00f
+    * waybackurls
+    * whatwaf
+</details>
