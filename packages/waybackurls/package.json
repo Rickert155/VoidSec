@@ -1,0 +1,8 @@
+{
+    "name":"waybackurls",
+    "description":"Fetch known URLs from the Wayback Machine for *.domain and output them on stdout.",
+    "source":"https://github.com/tomnomnom/waybackurls",
+    "containerfile":"Containerfile",
+    "category":"recon | urls | wayback",
+    "image":"localhost/waybackurls-container"
+}

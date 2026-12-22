@@ -1,0 +1,13 @@
+FROM alpine 
+
+RUN apk add --no-cache fish go git
+RUN /usr/bin/fish -c "set -U fish_greeting"
+WORKDIR /root
+RUN git clone https://github.com/tomnomnom/waybackurls 
+WORKDIR /root/waybackurls
+RUN go build
+RUN apk del git go
+RUN cp waybackurls /usr/bin/waybackurls
+WORKDIR /root
+RUN rm -rf *
+CMD ["fish"]
