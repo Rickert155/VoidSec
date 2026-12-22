@@ -4,7 +4,7 @@ from voidsec.core import (
         greeting, 
         show_packages_list,
         )
-from voidsec.build import package_build
+from voidsec.build import package_build, package_update
 from voidsec.delete import package_delete
 from voidsec.search import search
 
@@ -16,7 +16,7 @@ MODES = {
             },
         "--update":{
             "helper":"python3 -m voidsec --update <tool>",
-            "command":package_build,
+            "command":package_update,
             "add_args":True
             },
         "--delete":{
