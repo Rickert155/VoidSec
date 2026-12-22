@@ -1,35 +1,36 @@
 # VoidSec
+[English](README.md) | [Русскией](README.ru.md)
 
-В мире информационной безопасности существует множество дистрибутивов для проведения тестирования на проникновение, анализа безопасности и цифровой криминалистики. Такие дистрибутивы включают в себя, как правило, сотни предустановленных иструментов. 
+In the world of information security, there are many distributions for penetration testing, security analysis, and digital forensics. Such distributions typically include hundreds of pre-installed tools.  
 
-Однако не всем пользователям нужен специализированный дистрибутив, многие предпочитают использовать для задач свою основную операционную систему, будь то Debian, Arch Linux, Fedora, Void Linux или любой другой дистрибутив на базе ядра Linux. Есть разные способы получить и использовать необходимые инструменты:
-- Установка специализованного дистрибутива на виртуальную машину;
-- Установка специализованного дистрибутива на USB-накопитель;
-- Установка дополнительных репозиториев(к примеру BlackArch);
-- Использование готовых Docker/Podman образов.  
+However, not every user needs a dedicated distribution; many prefer to use their primary operating system for these tasks—whether it is Debian, Arch Linux, Fedora, Void Linux, or any other Linux-based distro. There are several ways to get and use the required tools:
+- Installing a specialized distribution in a virtual machine;
+- Installing a specialized distribution on a USB drive;
+- Adding third-party repositories (such as BlackArch);
+- Using pre-built Docker/Podman images.
 
-У всех решений есть свои преимущества, но есть и недостатки. Так для установки на виртуальную машину хосту необходимо жертвовать ресурсами, соизмеримыми как для полноценной ОС. У USB-накопителей происходит быстрее износ накопителя из-за постоянной перезаписи. Подключение репозиториев привязывают к конкретным дистрибутивам или их пакетным менеджерам. В готовых Docker/Podman образах же предустановлено большое количество инструментов, которыми пользователь и не будет пользоваться, а вес таких образов может начинаться от 2GB.  
+Each approach has its own pros and cons. For instance, running a virtual machine requires allocating host resources comparable to a full operating system. USB drives suffer from accelerated wear due to constant read/write cycles. Adding external repositories ties you to specific distributions or their package managers. Meanwhile, pre-built Docker/Podman images come bundled with a large number of tools the user may never need, and their size often starts at 2 GB or more.  
 
-**VoidSec** предлагает другой подход для решения.  
-Проект представляет из себя набор готовых Containerfile и package.json с мета-данными для сборки инструмента из исходных текстов в изолированном окружении.  
 
-Цели проекта:
-- Независомость от выбора дистрибутива основной ОС;
-- Отсутствие конфликтов зависимостей в основной системе;
-- Изоляция инструментов друг от друга;
-- Стандартизация сборки инструментов в изолированных средах;
+**VoidSec** offers an alternative approach.  
+The project consists of a collection of ready-to-use Containerfile templates and package.json metadata files for building tools from source in an isolated environment.  
 
-VoidSec не заменяет специализированные операционные системы и готовые образы других разработчиков и сообщества в целом. VoidSec предлагает альтернативный подход к использованию инструментов в сфере информационной безопасности. 
+Project goals:
+- Independence from the host OS distribution;
+- No dependency conflicts on the host system;
+- Isolation of tools from one another;
+- Standardized tool builds in isolated environments;  
+
+**VoidSec** does not replace specialized operating systems or pre-built images maintained by other developers and the wider community. Instead, VoidSec offers an alternative way to deploy and use information security tools.  
 
 ## Disclaimer
+> **VoidSec** is provided "AS IS", without warranty of any kind, express or implied. This tool is created solely for legal ethical hacking and educational purposes on authorized platforms. Any illegal use of utilities installed through this manager is punishable by law. The author assumes no responsibility or liability for the actions of third parties.
 
-**VoidSec** предоставляется «как есть» (AS IS), без каких-либо явных или подразумеваемых гарантий. Инструмент создан исключительно для легального этичного хакинга и обучения на специализированных платформах. Любое противоправное использование утилит, установленных через этот менеджер, преследуется по закону. Автор не несет ответственности за действия третьих лиц.
+## Package Guidelines in VoidSec
+Create a directory for the tool inside the *packages* directory.  
+Inside the package directory, create two files: *Containerfile* and *package.json*.  
 
-## Правила оформления инструментов в рамках проекта **VoidSec**
-В директории packages создается директория инструмента.  
-В директории пакета создается два файла: *Containerfile* и *package.json*.  
-
-**package.json** должен сожержать в себе следующие обязательные поля:
+**package.json** must include the following required fields::
 - name;
 - description;
 - source;
@@ -37,50 +38,48 @@ VoidSec не заменяет специализированные операц�
 - containerfile;
 - image.  
 
-Пример такого файла:
+Template:
 ```json
 {
-    "name":"cyberscan", # название инструмента
-    "description":"Сканер web-приложений", # краткое описание
-    "source":"https://gitea.com/cyberwarn/cyberscan", # источник исходных текстов
-    "containerfile":"Containerfile", # имя файла для сборки образа
-    "category":"fuzzing | webapp", # категории или теги для оптимизации поиска
-    "image":"localhost/cyberscan-container" # имя образа
+    "name":"cyberscan", # name
+    "description":"Сканер web-приложений", # short description
+    "source":"https://gitea.com/cyberwarn/cyberscan", # source code
+    "containerfile":"Containerfile", # Name of the file used to build the image
+    "category":"fuzzing | webapp", # categories/tags
+    "image":"localhost/cyberscan-container" # image name
 }
 ``` 
-Инструкцию для сборки образа можно указать отличную от Containerfile. В таком случае в *package.json* необходимо будет указать соответствующее значение для ключа *containerfile*
+You can specify a build file other than *Containerfile*. In that case, set the *containerfile* key in *package.json* to the corresponding filename.
 
 ## VoidSec CLI
-**VoidSec CLI** не является оберткой для Podman или чем-то подобным. VoidSec CLI является скриптом для автоматизации сборки/обновления/удаления образов, устанавливаемых через VoidSec.  
+**VoidSec** is not a wrapper around Podman or anything similar. Instead, it is a script designed to automate building, updating, and removing images installed through VoidSec.  
 
-Примеры использовани:  
-**Сборка образа**
+Usage examples:  
+**Build image**
 ```sh
 python3 -m voidsec --build cyberscan
 ```
-Будет собран образ cyberscan. Запуск скрипта в данном случае равнозначен следующей команде:
+This will build the *cyberscan* image. Running the script in this case is equivalent to the following command:
 ```sh
 podman build -t cyberscan-container -f packages/cyberscan/Containerfile
 ```
-**Обновление образа**
+**Update image**
 ```sh
 python3 -m voidsec --update cyberscan
 ```
-Фактически тоже самое, что и build.  
-
-**Удаление образа**
+**Delete image**
 ```sh
 python3 -m voidsec --delete cyberscan
 ```
 
-**Поиск инструмента по ключевым словами**
+**Search tools by keyword**
 ```sh
 python3 -m voidsec --search "scanner"
 ```
 
 ## Tools
 <details>
-    <summary><b>Готовые к сборке инструменты</b></summary>
+    <summary><b>Tools ready to build</b></summary>
 
 * amass
 * anubis
@@ -91,7 +90,6 @@ python3 -m voidsec --search "scanner"
 * finalrecon
 * gau
 * gobuster
-* hashcat
 * httpx
 * hydra
 * john
