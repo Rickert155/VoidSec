@@ -42,7 +42,7 @@ Template:
 ```json
 {
     "name":"cyberscan", # name
-    "description":"Сканер web-приложений", # short description
+    "description":"Automated Cyber Security Threat Detection Tool", # short description
     "source":"https://gitea.com/cyberwarn/cyberscan", # source code
     "containerfile":"Containerfile", # Name of the file used to build the image
     "category":"fuzzing | webapp", # categories/tags
@@ -75,6 +75,17 @@ python3 -m voidsec --delete cyberscan
 **Search tools by keyword**
 ```sh
 python3 -m voidsec --search "scanner"
+```
+
+## Quick Start
+```sh
+git clone https://github.com/rickert155/VoidSec && cd VoidSec
+```
+```sh
+python3 -m voidsec --build nmap
+```
+```sh
+podman run -it --rm --privileged nmap-container
 ```
 
 ## Tools

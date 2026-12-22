@@ -79,6 +79,18 @@ python3 -m voidsec --delete cyberscan
 python3 -m voidsec --search "scanner"
 ```
 
+## Быстрый старт
+```sh
+git clone https://github.com/rickert155/VoidSec && cd VoidSec
+```
+```sh
+python3 -m voidsec --build nmap
+```
+```sh
+podman run -it --rm --privileged nmap-container
+```
+
+
 ## Tools
 <details>
     <summary><b>Готовые к сборке инструменты</b></summary>
